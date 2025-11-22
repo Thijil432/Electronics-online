@@ -1,0 +1,552 @@
+/* ---------- reset & base ---------- */
+* { box-sizing: border-box; }
+html,body { height:100%; }
+body {
+  margin: 0;
+  font-family: "Poppins", sans-serif;
+  background: #050607;
+  color: #fff;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  overflow-x: hidden;
+}
+
+/* ---------- top header (sticky) ---------- */
+.top-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 72px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding: 0 28px;
+  background: rgba(0,0,0,0.6);
+  z-index: 2000;
+  backdrop-filter: blur(6px);
+}
+.header-logo { color:#00eaff; letter-spacing:2px; font-weight:700; font-size:1.05rem; margin:0; }
+.profile-menu { position: relative; margin-right: 40px; }
+.profile-icon { background: none; border:1px solid rgba(255,255,255,0.12); padding:8px 10px; border-radius:8px; color:#fff; cursor:pointer; font-size:16px; }
+.dropdown { position:absolute; right:6px; top:64px; display:none; flex-direction:column; width:180px; background: rgba(20,20,20,0.95); border:1px solid rgba(255,255,255,0.06); padding:6px; border-radius:8px; box-shadow:0 10px 30px rgba(0,0,0,0.6); }
+.dropdown.open { display:flex; }
+.dropdown a { color:#fff; padding:10px 12px; text-decoration:none; font-weight:600; }
+.dropdown a:hover{ background: rgba(255,255,255,0.03); }
+
+/* ----- Minimal Bullet Vertical Progress Bar ----- */
+
+#bulletProgress {
+  position: fixed;
+  left: 30px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  z-index: 2000;
+
+  opacity: 0;                    /* hidden at start */
+  transition: opacity 0.6s ease; /* fade-in */
+}
+
+#bulletProgress.visible {
+  opacity: 1;                    /* becomes visible */
+}
+
+#bulletProgress .bullet {
+  width: 12px;
+  height: 12px;
+  background: rgba(255,255,255,0.35);
+  border-radius: 50%;
+  cursor: pointer;
+  transition: 0.25s ease;
+}
+
+/* Active bullet gets circle outline + full opacity */
+#bulletProgress .bullet.active {
+  background: white;
+  box-shadow: 0 0 0 3px rgba(0,255,255,0.8);
+  opacity: 1;
+  transform: scale(1.15);
+}
+
+/* Hover effect (still minimal) */
+#bulletProgress .bullet:hover {
+  background: rgba(255,255,255,0.7);
+}
+
+#bulletTrigger {
+  height: 1px;
+  width: 100%;
+}
+
+#heroTrigger {
+  height: 1px;
+  width: 100%;
+}
+
+/* menu icon */
+.menu-icon { background:none; border:none; color:#00eaff; cursor:pointer; font-size:22px; margin-right:8px; }
+
+/* side nav */
+.side-nav {
+  position: fixed;
+  left: -280px;
+  top: 0;
+  width: 280px;
+  height: 100vh;
+  background: rgba(8,10,12,0.98);
+  backdrop-filter: blur(8px);
+  border-right: 1px solid rgba(255,255,255,0.03);
+  padding: 90px 18px;
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+  transition: left 0.42s cubic-bezier(.2,.9,.2,1);
+  z-index:2100;
+}
+.side-nav.open { left: 0; }
+.side-nav h3 { color:#00eaff; margin:0 0 8px; }
+.side-nav a { color:#fff; text-decoration:none; padding:10px 8px; border-bottom:1px solid rgba(255,255,255,0.03); cursor:pointer; }
+
+/* ---------- hero (FULLSCREEN) ---------- */
+.hero-center {
+  height: 100vh;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 0 20px;
+  background: linear-gradient(180deg, rgba(2,8,12,0.9), rgba(2,12,16,0.95));
+  position: relative;
+  z-index: 5;
+}
+.hero-title { font-size:4.6rem; color:#00eaff; margin:0; letter-spacing:6px; text-shadow:0 10px 40px rgba(0,234,255,0.06); }
+.hero-sub { margin-top:14px; opacity:0.9; font-size:1.15rem; max-width:720px; }
+
+/* Scroll indicator (Option D) */
+.scroll-indicator { position:absolute; bottom:24px; left:50%; transform:translateX(-50%); z-index:6; }
+.scroll-indicator .arrow { display:inline-block; font-size:28px; color:#99f6ff; opacity:0.95; animation: bounce 1.4s infinite; }
+@keyframes bounce { 0%{transform:translateY(0)}50%{transform:translateY(8px)}100%{transform:translateY(0)} }
+
+/* ---------- main layout ---------- */
+.main-content { width:100%; }
+
+/* -------- FULLSCREEN SECTION SCROLLING + PARALLAX -------- */
+.product-section {
+  height: 100vh;
+  width: 100%;
+  padding: 90px 60px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 25px;
+  position: relative;
+  z-index: 1;
+  overflow: hidden;
+  /* base overlay color so text stands out */
+  background-color: rgba(0,0,0,0.35);
+}
+
+/* Parallax background layer (Option A/B) */
+.product-section::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: var(--bg);
+  background-size: cover;
+  background-position: center;
+  transform-origin: center;
+  will-change: transform;
+  transition: transform 0.2s linear;
+  z-index: 0;
+  filter: saturate(1) contrast(0.9);
+}
+
+/* zoom-in reveal (Option B): start slightly zoomed */
+.product-section.zoom-init::before {
+  transform: scale(1.06) translateY(0);
+  transition: transform 1.2s cubic-bezier(.2,.8,.2,1);
+}
+
+/* when section becomes visible reduce zoom to 1 */
+.product-section.zoom-in.show::before {
+  transform: scale(1) translateY(0);
+}
+
+/* blur overlay to keep cards readable */
+.product-section::after {
+  content: "";
+  position:absolute;
+  inset:0;
+  background: linear-gradient(180deg, rgba(0,0,0,0.45), rgba(0,0,0,0.45));
+  z-index:1;
+  pointer-events:none;
+}
+
+/* section title */
+.product-section h2 {
+  z-index:2;
+  font-size:3rem;
+  margin: 0 0 8px 12px;
+  color:#00eaff;
+  text-shadow:0 6px 20px rgba(0,234,255,0.04);
+}
+
+/* ---------- products row & cards (stagger + float) ---------- */
+.products-row {
+  z-index:2;
+  display: flex;
+  gap: 30px;
+  padding: 10px 12px;
+  align-items:flex-start;
+  transform: translateX(-40px);
+  opacity: 0;
+  transition: transform 700ms cubic-bezier(.16,.84,.4,1), opacity 700ms ease;
+  will-change: transform, opacity;
+}
+
+/* row becomes visible */
+.products-row.row-show {
+  transform: translateX(0);
+  opacity: 1;
+}
+
+/* product card base */
+.product-card {
+  width: 300px;
+  min-width: 240px;
+  background: linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.02));
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(2,6,12,0.6);
+  text-decoration: none;
+  color: #fff;
+  display: block;
+  transition: transform 300ms ease, box-shadow 300ms ease;
+  border: 1px solid rgba(255,255,255,0.04);
+  transform: translateY(20px);
+  opacity: 0;
+  will-change: transform, opacity;
+}
+
+/* staggered delays (Option: 0.2s between cards) */
+.products-row.row-show .product-card:nth-child(1) { transition-delay: 0.12s; }
+.products-row.row-show .product-card:nth-child(2) { transition-delay: 0.32s; }
+.products-row.row-show .product-card:nth-child(3) { transition-delay: 0.52s; }
+.products-row.row-show .product-card:nth-child(4) { transition-delay: 0.72s; }
+
+.products-row.row-show .product-card {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+/* floating interaction (Option C) - subtle transform applied by JS */
+.product-card .card-inner { transition: transform 300ms ease; }
+
+/* image inside card */
+.product-card img { width:100%; height:180px; object-fit:cover; display:block; }
+
+/* card text */
+.product-card h3 { margin: 12px 14px 6px; font-size:1.05rem; color:#fff; }
+.product-card p { margin: 0 14px 12px; font-size:0.92rem; color: rgba(255,255,255,0.85); }
+
+/* hover */
+.product-card:hover { transform: translateY(-8px) scale(1.02); box-shadow: 0 18px 40px rgba(2,6,12,0.75); }
+
+/* responsive behavior */
+@media (max-width: 900px) {
+  .products-row { overflow-x: auto; padding-bottom:10px; gap:14px; }
+  .product-card { width: 240px; }
+  .hero-title { font-size: 2.8rem; }
+  .hero-sub { padding: 0 20px; }
+}
+
+/* Custom scrollbar (thin) */
+::-webkit-scrollbar { width: 6px; height:6px; }
+::-webkit-scrollbar-track { background: rgba(255,255,255,0.02); }
+::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.14); border-radius:10px; }
+/* ---------------- AUTH (Login/Register) Styling ---------------- */
+
+.auth-body {
+  background: radial-gradient(ellipse at top, #041017, #02080d, #01060a 80%);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.glass-header {
+  width: 100%;
+  height: 70px;
+  padding: 0 40px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  position: fixed;
+  top: 0;
+  left: 0;
+
+  background: rgba(0,0,0,0.45);
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+  backdrop-filter: blur(12px);
+  z-index: 2000;
+}
+
+.auth-logo {
+  color: #00eaff;
+  font-size: 1.4rem;
+  letter-spacing: 2px;
+}
+
+.auth-home-btn {
+  background: none;
+  border: 1px solid rgba(255,255,255,0.2);
+  padding: 8px 18px;
+  color: #fff;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: 0.25s;
+}
+.auth-home-btn:hover {
+  background: rgba(255,255,255,0.12);
+}
+
+.auth-container {
+  margin-top: 130px;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+.auth-card {
+  width: 380px;
+  padding: 40px;
+  border-radius: 18px;
+  border: 1px solid rgba(255,255,255,0.06);
+  backdrop-filter: blur(14px);
+  box-shadow: 0 8px 30px rgba(0,0,0,0.5);
+}
+
+.neon-glass {
+  background: linear-gradient(
+    180deg,
+    rgba(255,255,255,0.04),
+    rgba(255,255,255,0.02)
+  );
+}
+
+.auth-title {
+  text-align: center;
+  margin-bottom: 24px;
+  color: #00eaff;
+  letter-spacing: 1px;
+  text-shadow: 0 4px 20px rgba(0,234,255,0.18);
+}
+
+/* Floating label inputs */
+.input-group {
+  position: relative;
+  margin-bottom: 28px;
+}
+
+.input-group input {
+  width: 100%;
+  padding: 14px 12px;
+  font-size: 1rem;
+  background: rgba(0,0,0,0.4);
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 10px;
+  color: #fff;
+  outline: none;
+  transition: 0.25s;
+}
+
+.input-group input:focus {
+  border-color: #00eaff;
+  box-shadow: 0 0 10px rgba(0,234,255,0.6);
+}
+
+.input-group label {
+  position: absolute;
+  top: 50%;
+  left: 14px;
+  transform: translateY(-50%);
+  color: rgba(255,255,255,0.6);
+  pointer-events: none;
+  transition: 0.25s;
+}
+
+.input-group input:focus + label,
+.input-group input:not(:placeholder-shown) + label {
+  top: 2px;
+  font-size: 0.75rem;
+  color: #00eaff;
+}
+
+/* Neon button */
+.neon-btn {
+  width: 100%;
+  padding: 12px;
+  border: none;
+  background: #00eaff;
+  color: #000;
+  font-weight: 700;
+  border-radius: 10px;
+  cursor: pointer;
+  margin-top: 4px;
+  transition: 0.25s;
+  box-shadow: 0 0 12px rgba(0,234,255,0.4);
+}
+
+.neon-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 0 20px rgba(0,234,255,0.8);
+}
+
+.auth-switch {
+  text-align: center;
+  margin-top: 18px;
+  font-size: 0.9rem;
+}
+.auth-switch a {
+  color: #00eaff;
+}
+
+/* fade-up animation */
+.fade-up {
+  opacity: 0;
+  transform: translateY(40px);
+  animation: fadeUp 0.9s ease forwards;
+}
+
+@keyframes fadeUp {
+  to { opacity: 1; transform: translateY(0); }
+}
+/* ---- Password Eye Icon ---- */
+.password-group {
+  position: relative;
+}
+.toggle-password {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  cursor: pointer;
+  font-size: 1.1rem;
+  opacity: 0.7;
+  transition: 0.25s;
+}
+.toggle-password:hover {
+  opacity: 1;
+}
+
+/* ---- Validation Glow ---- */
+.input-group input:valid {
+  border-color: #00ffcc;
+  box-shadow: 0 0 12px rgba(0,255,200,0.6);
+}
+.input-group input:invalid:focus {
+  border-color: #ff4d4d;
+  box-shadow: 0 0 12px rgba(255,50,50,0.6);
+}
+
+/* ---- Error Shake ---- */
+@keyframes shake {
+  0% { transform: translateX(0); }
+  25% { transform: translateX(-6px); }
+  50% { transform: translateX(6px); }
+  75% { transform: translateX(-6px); }
+  100% { transform: translateX(0); }
+}
+.error-shake {
+  animation: shake 0.4s ease;
+}
+
+/* ---- 3D Tilt Effect ---- */
+.tilt-card {
+  transition: transform 0.2s ease-out;
+  transform-style: preserve-3d;
+}
+
+/* ---------- Profile Dropdown (Neon-Glass) ---------- */
+.profile-container {
+  position: relative;
+  display: inline-block;
+}
+
+.profile-icon {
+  cursor: pointer;
+  font-size: 1.6rem;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(0,234,255,0.4); /* neon-glass outline */
+  border-radius: 8px; /* slightly rounded corners for modern feel */
+  padding: 8px 12px;  /* wider padding to make it boxy */
+  color: #00eaff;
+  transition: 0.25s;
+}
+
+.profile-icon:hover {
+  background: rgba(0,234,255,0.1);
+  transform: scale(1.05);
+  color: #0ff;
+}
+
+.profile-dropdown {
+  position: absolute;
+  top: 120%;
+  right: 0;
+  display: flex;
+  flex-direction: column;
+  min-width: 180px;
+  background: rgba(0,0,0,0.35);
+  border: 1px solid rgba(0,234,255,0.2);
+  backdrop-filter: blur(12px);
+  border-radius: 14px;
+  box-shadow: 0 8px 25px rgba(0,234,255,0.3);
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(-10px);
+  transition: all 0.3s ease;
+  z-index: 2000;
+}
+
+.profile-dropdown.open {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+
+.profile-dropdown a {
+  padding: 12px 16px;
+  text-decoration: none;
+  color: #fff;
+  font-weight: 600;
+  font-size: 0.95rem;
+  transition: 0.25s;
+  border-bottom: 1px solid rgba(255,255,255,0.05);
+}
+
+.profile-dropdown a:last-child {
+  border-bottom: none;
+}
+
+.profile-dropdown a:hover {
+  background: rgba(0,234,255,0.15);
+  color: #00ffff;
+  box-shadow: 0 0 8px rgba(0,234,255,0.4);
+}
+
+.profile-dropdown::before {
+  content: '';
+  position: absolute;
+  top: -8px;
+  right: 16px;
+  border-width: 0 8px 8px 8px;
+  border-style: solid;
+  border-color: transparent transparent rgba(0,234,255,0.25) transparent;
+}

@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Login - Electronics Hub</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="auth-body">
+
+  <header class="auth-header glass-header">
+    <h1 class="auth-logo">Electronics Hub</h1>
+    <div class="profile-container">
+      <button class="auth-home-btn" onclick="window.location.href='index.html'">Home</button>
+    </div>
+  </header>
+
+  <div class="auth-container fade-up">
+    <div class="auth-card neon-glass tilt-card">
+
+      <h2 class="auth-title">Login</h2>
+
+      <form id="loginForm" class="auth-form">
+        <div class="input-group">
+          <input type="email" id="loginEmail" required />
+          <label>Email</label>
+        </div>
+
+        <div class="input-group password-group">
+          <input type="password" id="loginPassword" required />
+          <label>Password</label>
+          <span class="toggle-password" onclick="togglePassword('loginPassword', this)">👁</span>
+        </div>
+
+        <button type="submit" class="neon-btn">Login</button>
+      </form>
+
+      <p class="auth-switch">Don't have an account? <a href="register.html">Register</a></p>
+    </div>
+  </div>
+
+<script src="script.js"></script>
+<script src="ui.js"></script>
+</body>
+</html>

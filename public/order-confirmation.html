@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Order Confirmation - Electronics Hub</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    /* Full-page flex layout */
+    body.auth-body {
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+      margin: 0;
+      background-color: #111; /* keep neon black theme */
+    }
+
+    /* Header stays at top */
+    .auth-header {
+      z-index: 10;
+    }
+
+    /* Main content flex to center card */
+    main {
+      flex: 1; /* takes remaining space */
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+
+    .auth-card {
+      max-width: 500px;
+      width: 100%;
+      padding: 40px 30px;
+      text-align: center;
+    }
+
+    .order-details p {
+      margin: 18px 0;
+      font-size: 1.1rem;
+      color: #fff;
+    }
+
+    .neon-btn {
+      margin-top: 20px;
+      width: 60%;
+      font-size: 1rem;
+    }
+  </style>
+</head>
+<body class="auth-body">
+
+  <!-- Header -->
+  <header class="auth-header glass-header">
+    <h1 class="auth-logo">Electronics Hub</h1>
+    <div class="profile-container">
+      <button class="auth-home-btn" onclick="window.location.href='index.html'">Home</button>
+    </div>
+  </header>
+
+  <!-- Centered Neon Card -->
+  <main>
+    <div class="auth-card neon-glass tilt-card">
+      <h2 class="auth-title">Order Confirmation</h2>
+      <div class="order-details"></div>
+      <button class="neon-btn" onclick="window.location.href='index.html'">Back to Home</button>
+    </div>
+  </main>
+
+
+  <script src="script.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const token = localStorage.getItem("authToken");
+      if (!token) {
+        alert("Please login to place an order.");
+        window.location.href = "login.html";
+        return;
+      }
+
+      function parseJwt(token) {
+        try { return JSON.parse(atob(token.split('.')[1])); }
+        catch (e) { return null; }
+      }
+
+      const user = parseJwt(token);
+      if (!user || !user.email) {
+        alert("Invalid session. Please login again.");
+        localStorage.removeItem("authToken");
+        window.location.href = "login.html";
+        return;
+      }
+
+      const product = sessionStorage.getItem("selectedProduct");
+      const container = document.querySelector(".order-details");
+
+      if (!product) {
+        container.innerHTML = "<p>No product selected!</p>";
+      } else {
+        container.innerHTML = `
+          <p>Thank you for your purchase, <strong>${user.email}</strong>!</p>
+          <p>Product Ordered: <strong>${product}</strong></p>
+          <p>Order Date: <strong>${new Date().toLocaleString()}</strong></p>
+        `;
+        sessionStorage.removeItem("selectedProduct");
+      }
+    });
+  </script>
+</body>
+</html>

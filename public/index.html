@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Electronics Hub</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- TOP FIXED HEADER (keeps profile dropdown) -->
+<header class="top-header">
+  <button id="menuButton" class="menu-icon" aria-label="Open menu">☰</button>
+  <h1 class="header-logo">Electronics Hub</h1>
+
+  <!-- Profile container + dropdown -->
+  <div class="profile-container">
+    <button id="profileBtn" class="profile-icon" aria-label="Profile">👤</button>
+    <div id="dropdown" class="profile-dropdown">
+      <a id="loginLink" href="login.html">Sign In</a>
+      <a id="registerLink" href="register.html">Create Account</a>
+      <a id="logoutLink" href="#" onclick="logout()">Logout</a>
+    </div>
+  </div>
+</header>
+
+<!-- Simple Vertical Bullet Progress Bar -->
+<div id="bulletProgress">
+  <div class="bullet" data-target="smartphones"></div>
+  <div class="bullet" data-target="laptops"></div>
+  <div class="bullet" data-target="smartwatches"></div>
+  <div class="bullet" data-target="headphones"></div>
+  <div class="bullet" data-target="tablets"></div>
+  <div class="bullet" data-target="cameras"></div>
+</div>
+
+<div id="heroTrigger"></div>
+
+  <!-- HERO SECTION -->
+  <section class="hero-center">
+    <h1 class="hero-title">ELECTRONICS HUB</h1>
+    <p class="hero-sub">Your one-stop destination for cutting-edge gadgets & premium electronics.</p>
+
+    <!-- Scroll indicator (Option D) -->
+    <div id="scrollIndicator" class="scroll-indicator" aria-hidden="true">
+      <span class="arrow">⌄</span>
+    </div>
+  </section>
+
+  <!-- SIDE NAV (menu) -->
+  <nav id="sideNav" class="side-nav" aria-hidden="true">
+    <h3>Categories</h3>
+    <a data-target="smartphones">Smartphones</a>
+    <a data-target="laptops">Laptops</a>
+    <a data-target="smartwatches">Smartwatches</a>
+    <a data-target="headphones">Headphones</a>
+    <a data-target="tablets">Tablets</a>
+    <a data-target="cameras">Cameras</a>
+  </nav>
+
+<div id="bulletTrigger"></div>
+
+  <!-- PRODUCT SECTIONS -->
+  <main class="main-content">
+
+    <!-- SMARTPHONES -->
+    <section class="product-section parallax" id="smartphones" style="--bg: url('https://cdn.mos.cms.futurecdn.net/M4nigVN3vvA5EEnNX9atxY-1200-80.jpg')">
+      <h2>Smartphones</h2>
+      <div class="products-row">
+        <a class="product-card" href="#" data-product="iPhone 15 Pro">
+          <img src="https://cdsassets.apple.com/live/7WUAS350/images/tech-specs/iphone_15_pro.png" alt="iPhone 15 Pro">
+          <h3>iPhone 15 Pro</h3>
+          <p>Apple’s most powerful iPhone with A17 Pro chip.</p>
+        </a>
+        <a class="product-card" href="#" data-product="Samsung Galaxy S24 Ultra">
+          <img src="https://m.media-amazon.com/images/I/717Q2swzhBL._AC_UF350,350_QL80_.jpg" alt="Samsung Galaxy S24 Ultra">
+          <h3>Samsung Galaxy S24 Ultra</h3>
+          <p>Flagship Android phone with advanced AI features.</p>
+        </a>
+        <a class="product-card" href="#" data-product="Google Pixel 9 Pro">
+          <img src="https://bankofelectronics.com/1184-medium_default/pixel-9-pro-xl-5g-obsidian-16-ram-256gb-storage.jpg" alt="Google Pixel 9 Pro">
+          <h3>Google Pixel 9 Pro</h3>
+          <p>Pure Android with best-in-class camera.</p>
+        </a>
+      </div>
+    </section>
+
+    <!-- LAPTOPS -->
+    <section class="product-section parallax" id="laptops" style="--bg: url('https://cdn.thewirecutter.com/wp-content/media/2024/07/laptopstopicpage-2048px-3685-2x1-1.jpg?width=2048&quality=75&crop=2:1&auto=webp')">
+      <h2>Laptops</h2>
+      <div class="products-row">
+        <a class="product-card" href="#" data-product="MacBook Pro M3">
+          <img src="https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/mbp-og-202510?wid=1200&hei=630&fmt=jpeg&qlt=95&.v=1758663225828" alt="MacBook Pro M3">
+          <h3>MacBook Pro M3</h3>
+          <p>Powerful M3 chip for creators and professionals.</p>
+        </a>
+        <a class="product-card" href="#" data-product="Dell XPS 15">
+          <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT3iIUP3Ec_Jh_pBg1DblZ_NhmIoCEHGGtzFw&s" alt="Dell XPS 15">
+          <h3>Dell XPS 15</h3>
+          <p>Beautiful OLED display with top-tier performance.</p>
+        </a>
+        <a class="product-card" href="#" data-product="ASUS ROG Zephyrus G14">
+          <img src="https://dlcdnwebimgs.asus.com/gain/DBB47F70-325D-4510-9E3E-0548FEF67FB1" alt="ASUS ROG">
+          <h3>ASUS ROG Zephyrus G14</h3>
+          <p>Compact gaming laptop with AMD Ryzen 9 power.</p>
+        </a>
+      </div>
+    </section>
+
+    <!-- SMARTWATCHES -->
+    <section class="product-section parallax" id="smartwatches" style="--bg: url('https://cdn.thewirecutter.com/wp-content/media/2025/10/BEST-SMARTWATCH-ANDROID-PHONES-03968-2x1-1.jpg?width=2048&quality=75&crop=2:1&auto=webp')">
+      <h2>Smartwatches</h2>
+      <div class="products-row">
+        <a class="product-card" href="#" data-product="Apple Watch Series 10">
+          <img src="https://iplanet.one/cdn/shop/files/Apple_Watch_Series_10_46mm_GPS_Jet_Black_Aluminium_Sport_Band_Black_PDP_Image_Position_1__en-IN_2f9657f4-9c60-4697-94f1-76bd4ee627f8.jpg?v=1727257318" alt="Apple Watch">
+          <h3>Apple Watch Series 10</h3>
+          <p>Track health, fitness, and stay connected.</p>
+        </a>
+        <a class="product-card" href="#" data-product="Samsung Galaxy Watch 7">
+          <img src="https://www.designinfo.in/wp-content/uploads/2024/08/Samsung-Galaxy-Watch-7-40mm-Green-BT-5-2.webp" alt="Galaxy Watch">
+          <h3>Samsung Galaxy Watch 7</h3>
+          <p>Advanced sleep and heart tracking with Wear OS.</p>
+        </a>
+        <a class="product-card" href="#" data-product="Garmin Venu 3">
+          <img src="https://m.media-amazon.com/images/I/61HV8pMBeHL._AC_UF1000,1000_QL80_.jpg" alt="Garmin">
+          <h3>Garmin Venu 3</h3>
+          <p>Precision fitness tracking with long battery life.</p>
+        </a>
+      </div>
+    </section>
+
+    <!-- HEADPHONES -->
+    <section class="product-section parallax" id="headphones" style="--bg: url('https://cdn.mos.cms.futurecdn.net/KfKJ7uGAXBxezdLqFMAZAR.jpg')">
+      <h2>Headphones</h2>
+      <div class="products-row">
+        <a class="product-card" href="#" data-product="Sony WH-1000XM5">
+          <img src="https://m.media-amazon.com/images/I/51aXvjzcukL._AC_UF1000,1000_QL80_.jpg" alt="Sony">
+          <h3>Sony WH-1000XM5</h3>
+          <p>Industry-leading noise cancellation and comfort.</p>
+        </a>
+        <a class="product-card" href="#" data-product="Bose QuietComfort Ultra">
+          <img src="https://m.media-amazon.com/images/I/51ZR4lyxBHL.jpg" alt="Bose">
+          <h3>Bose QuietComfort Ultra</h3>
+          <p>Exceptional clarity with immersive sound.</p>
+        </a>
+        <a class="product-card" href="#" data-product="AirPods Max">
+          <img src="https://varietyinfotech.com/wp-content/uploads/New-Project-3-8-3.jpg" alt="AirPods Max">
+          <h3>AirPods Max</h3>
+          <p>Premium build with spatial audio technology.</p>
+        </a>
+      </div>
+    </section>
+
+    <!-- TABLETS -->
+    <section class="product-section parallax" id="tablets" style="--bg: url('https://static.independent.co.uk/2024/11/01/16/best-tablets-1-november-2024.jpg')">
+      <h2>Tablets</h2>
+      <div class="products-row">
+        <a class="product-card" href="#" data-product="iPad Pro 13” (M4)">
+          <img src="https://m.media-amazon.com/images/I/71bBrftkB+L.jpg" alt="iPad Pro">
+          <h3>iPad Pro 13” (M4)</h3>
+          <p>Blazing-fast performance for professionals.</p>
+        </a>
+        <a class="product-card" href="#" data-product="Samsung Galaxy Tab S9 Ultra">
+          <img src="https://m.media-amazon.com/images/I/71kgQosWURL._AC_UF1000,1000_QL80_.jpg" alt="Galaxy Tab">
+          <h3>Samsung Galaxy Tab S9 Ultra</h3>
+          <p>Immersive AMOLED screen and S Pen support.</p>
+        </a>
+        <a class="product-card" href="#" data-product="Microsoft Surface Pro 10">
+          <img src="https://cdn-dynmedia-1.microsoft.com/is/image/microsoftcorp/MSFT-Surface-Pro-10-sneak-carousel-pivot-5?scl=1" alt="Surface">
+          <h3>Microsoft Surface Pro 10</h3>
+          <p>Ultimate 2-in-1 productivity device.</p>
+        </a>
+      </div>
+    </section>
+
+    <!-- CAMERAS -->
+    <section class="product-section parallax" id="cameras" style="--bg: url('https://i.rtings.com/assets/pages/GnRRKSpc/best-cameras-for-photography-20230911-medium.jpg?format=auto')">
+      <h2>Cameras</h2>
+      <div class="products-row">
+        <a class="product-card" href="#" data-product="Canon EOS R5">
+          <img src="https://www.justcanon.in/cdn/shop/products/R5_Front_BODY.jpg?v=1718109999" alt="Canon EOS R5">
+          <h3>Canon EOS R5</h3>
+          <p>Professional mirrorless camera with 8K video.</p>
+        </a>
+        <a class="product-card" href="#" data-product="Sony A7 IV">
+          <img src="https://gppro.in/wp-content/uploads/2024/11/SONY-ILCE-A7M4-BODY-GP002291-1.jpg" alt="Sony A7 IV">
+          <h3>Sony A7 IV</h3>
+          <p>Versatile full-frame camera for photo and video.</p>
+        </a>
+        <a class="product-card" href="#" data-product="Nikon Z8">
+          <img src="https://media-assets.hyperinvento.com/companies/a3c7bcff-3901-47a9-a4e5-b1d2b32d7abb/products/88ad182b-2e59-430b-969f-1ad5d016169c/assetss/files/a14d85b0fd3e417491467bc1480a5e27-product-assets.jpg" alt="Nikon Z8">
+          <h3>Nikon Z8</h3>
+          <p>High-speed mirrorless camera for professionals.</p>
+        </a>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
